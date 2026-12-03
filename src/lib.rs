@@ -127,7 +127,6 @@ impl Authenticator for Verifier {
 mod tests {
     use super::*;
     use jose::jwk::Key;
-    use p256::ecdsa::signature::Signer as _;
     use p256::elliptic_curve::Generate as _;
     use rsa::signature::{SignatureEncoding, Signer};
 
@@ -360,8 +359,8 @@ mod tests {
 
     #[test]
     fn an_rs256_token_verifies_with_the_rsa_public_key() {
-        let private = rsa::RsaPrivateKey::new(&mut rand::rngs::OsRng, 2048).expect("a key");
-        let public = rsa::RsaPublicKey::from(&private);
+        let private = rsa::PrivateKey::new(&mut rand::rngs::SysRng, 2048).expect("a key");
+        let public = rsa::PublicKey::from(&private);
         let signer = rsa::pkcs1v15::SigningKey::<rsa::sha2::Sha256>::new(private);
         let token = mint(r#"{"alg":"RS256"}"#, &claims(NOW + 300), |input| {
             signer.sign(input).to_vec()
