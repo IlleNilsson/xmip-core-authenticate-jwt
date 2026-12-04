@@ -29,6 +29,7 @@ pub use settings::SETTINGS;
 
 use authenticate::claims::{self, Expected};
 use authenticate::clock::Clock;
+use authenticate::mechanism;
 use authenticate::{AuthenticateError, Authenticator, Conclusion};
 use context::Verified;
 use identify::Presented;
@@ -36,7 +37,7 @@ use identify::evidence::{self, JWT_TOKEN, SCOPE};
 use jose::jwk::KeySet;
 use jose::jws::Algorithm;
 use jose::jwt::Token;
-use xcore::{Mechanism, mechanism};
+use xcore::Mechanism;
 
 /// The jwt authenticator: the keys the node holds and what it expects of a
 /// token's claims. The keys are the library's (`jose::jwk`), the ones `oidc`
