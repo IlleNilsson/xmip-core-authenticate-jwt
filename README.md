@@ -1,7 +1,7 @@
 # xmip-core-authenticate-jwt
 
 Authenticate by jwt: verifies a token's signature (HS256, RS256, ES256), expiry, issuer and audience. A technology of
-[xmip-core-authenticate](https://github.com/IlleNilsson/xmip-core-authenticate).
+[xmip-core-authenticate](https://github.com/xmip-io/xmip-core-authenticate).
 
 The token and its keys are the estate's one JOSE, `xmip-core-library-jose`
 (`jose::jwt`, `jose::jwk`) — a shared secret, an RSA or a P-256 public key,
@@ -29,4 +29,4 @@ and public keys and are given apart from these.
 ## Verification
 
 The included workflow is manual-only and calls the versioned shared workflow at
-`IlleNilsson/.github@v1`.
+`xmip-io/.github@v1`.

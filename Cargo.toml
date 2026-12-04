@@ -3,7 +3,7 @@ name = "xmip-core-authenticate-jwt"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-repository = "https://github.com/IlleNilsson/xmip-core-authenticate-jwt"
+repository = "https://github.com/xmip-io/xmip-core-authenticate-jwt"
 description = "Authenticate by jwt: verifies a token's signature (HS256, RS256, ES256), expiry, issuer, audience. A xmip-core-authenticate technology."
 publish.workspace = true
 
